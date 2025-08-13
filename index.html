@@ -1,0 +1,253 @@
+08.13 11:21 PM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Form</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 550px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    position: relative;
+}
+.heading {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.subheading {
+    font-size: 15px;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 25px;
+    text-align: center;
+}
+label {
+    display: block;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-top: 15px;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 8px;
+    font-size: 16px;
+    border: 1.5px solid #ccc;
+    box-sizing: border-box;
+}
+input:focus, select:focus {
+    border-color: #1e88e5;
+    outline: none;
+}
+#doneBtn {
+    background: #1e88e5;
+    color: #fff;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 6px;
+    padding: 10px 18px;
+    width: 120px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+}
+.subscribe-page {
+    display: none;
+    text-align: center;
+}
+.youtube-logo { width: 150px; margin-top:20px;}
+.subscribe-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-top: 20px;
+}
+.subscribe-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 20px;
+    background: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#confetti-canvas { 
+    position: fixed; 
+    top:0; left:0; 
+    pointer-events:none; 
+    width:100%; 
+    height:100%; 
+    z-index:9999; 
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="formPage">
+    <h1 class="heading" id="mainHeading">Friends & Family – Show Your Support!</h1>
+    <p class="subheading" id="mainSubheading">A challenge – Try clicking Done without filling the info! If you like the idea, don’t forget to subscribe to the channel and share with your friends!</p>
+
+    <label id="labelLanguage">Select Language</label>
+    <select id="language">
+        <option value="">-- Select Language --</option>
+        <option value="Marathi">Marathi</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Tamil">Tamil</option>
+        <option value="Telugu">Telugu</option>
+    </select>
+
+    <label id="labelName">Name</label>
+    <input type="text" id="name">
+
+    <label id="labelRelation">Relation with Nishad</label>
+    <input type="text" id="relation">
+
+    <label id="labelSupport">Will you support Nishad?</label>
+    <select id="support">
+        <option value="">-- Select --</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+    </select>
+
+    <button id="doneBtn">Done ✅</button>
+</div>
+
+<div class="container subscribe-page" id="subscribePage">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" 
+         alt="YouTube" class="youtube-logo">
+    <p class="subscribe-text" id="subscribeText"></p>
+    <button class="subscribe-btn"
+        onclick="window.open('https://www.youtube.com/channel/UCZGijwiW-hqwPt556Rczv4Q?sub_confirmation=1','_blank')">
+         Subscribe
+    </button>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+const formPage = document.getElementById('formPage');
+const doneBtn = document.getElementById('doneBtn');
+const subscribePage = document.getElementById('subscribePage');
+const confettiCanvas = document.getElementById('confetti-canvas');
+
+const labels = {
+    Marathi: { heading:"मित्र आणि कुटुंब – तुमचा सपोर्ट दाखवा !", subheading:"चॅलेंज – Done क्लिक करा आणि माहिती न भरल्यास काय होते बघा! आवडलं तर चैनल सब्स्क्राइब करा!", name:"नाव", relation:"निषादशी आपले नाते", support:"निषादला सपोर्ट कराल का?", language:"भाषा निवडा" },
+    English: { heading:"Friends & Family – Show Your Support!", subheading:"A challenge – Try clicking Done without filling the info! If you like the idea, don’t forget to subscribe to the channel and share with your friends!", name:"Name", relation:"Relation with Nishad", support:"Will you support Nishad?", language:"Select Language" },
+    Hindi: { heading:"दोस्त और परिवार – अपना समर्थन दिखाएं!", subheading:"एक चुनौती – बिना जानकारी भरे Done क्लिक करें! अगर आपको पसंद आया, चैनल सब्स्क्राइब करें!", name:"नाम", relation:"निषाद से आपका रिश्ता", support:"क्या आप निषाद का समर्थन करेंगे?", language:"भाषा चुनें" },
+    Tamil: { heading:"நண்பர்கள் & குடும்பம் – உங்கள் ஆதரவை காட்டுங்கள்!", subheading:"சவால் – தகவலை நிரப்பாமே Done அழுத்துங்கள்! பிடித்தால் சேனல் சப்ஸ்க்ரைப் செய்யுங்கள்!", name:"பெயர்", relation:"நிஷாதுடன் உறவு", support:"நீங்கள் நிஷாதை ஆதரிப்பீர்களா?", language:"மொழி தேர்ந்தெடுக்கவும்" },
+    Telugu: { heading:"మిత్రులు & కుటుంబం – మీ మద్దతును చూపించండి!", subheading:"ఒక సవాలు – పూర్తి సమాచారం లేకుండా Done క్లిక్ చేయండి! ఇష్టమైనట్లయితే చానెల్ సబ్‌స్క్రైబ్ చేయండి!", name:"పేరు", relation:"నిషాద్‌తో సంబంధం", support:"మీరు నిషాద్‌కు మద్దతు ఇస్తారా?", language:"భాషను ఎంచుకోండి" }
+};
+
+function isFormComplete() {
+    return document.getElementById('name').value.trim() &&
+           document.getElementById('relation').value.trim() &&
+           document.getElementById('support').value.trim() &&
+           document.getElementById('language').value.trim();
+}
+
+let running = false;
+const originalStyle = { position:'relative', left:'auto', top:'auto' };
+
+function moveButtonRandomly() {
+    const container = formPage.getBoundingClientRect();
+    const btnWidth = doneBtn.offsetWidth;
+    const btnHeight = doneBtn.offsetHeight;
+    const maxX = container.width - btnWidth;
+    const maxY = container.height - btnHeight;
+    doneBtn.style.position = 'absolute';
+    doneBtn.style.left = Math.random()*maxX + 'px';
+    doneBtn.style.top = Math.random()*maxY + 'px';
+}
+
+function resetButtonPosition() {
+    doneBtn.style.transition = 'all 0.3s ease-in-out';
+    doneBtn.style.position = originalStyle.position;
+    doneBtn.style.left = originalStyle.left;
+    doneBtn.style.top = originalStyle.top;
+}
+
+// Random movement
+doneBtn.addEventListener('mousemove', () => {
+    if(!isFormComplete() && !running){
+        running = true;
+        moveButtonRandomly();
+        setTimeout(()=>{running=false;}, 80);
+    }
+});
+
+// Input/Select change → reset button if form complete
+['name','relation','support','language'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', ()=>{ if(isFormComplete()) resetButtonPosition(); });
+    document.getElementById(id).addEventListener('change', ()=>{ if(isFormComplete()) resetButtonPosition(); });
+});
+
+// Click Done
+doneBtn.addEventListener('click', () => {
+    if(!isFormComplete()) return;
+    resetButtonPosition();
+    formPage.style.display = 'none';
+    subscribePage.style.display = 'block';
+    const userName = document.getElementById('name').value.trim();
+    document.getElementById('subscribeText').textContent = `Congrats ${userName}! Subscribe To Nishad Abhyankar`;
+
+    // Confetti
+    confettiCanvas.style.display = 'block';
+    const ctx = confettiCanvas.getContext('2d');
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    const pieces = [];
+    for(let i=0;i<100;i++){
+        pieces.push({x:Math.random()*confettiCanvas.width, y:Math.random()*confettiCanvas.height-200, r:Math.random()*6+3, dx:(Math.random()*4)-2, dy:Math.random()*3+1});
+    }
+    function draw(){
+        ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+        pieces.forEach(p=>{
+            ctx.beginPath();
+            ctx.fillStyle=`hsl(${Math.random()*360},100%,50%)`;
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fill();
+            p.x+=p.dx; p.y+=p.dy;
+            if(p.y>confettiCanvas.height) p.y=-10;
+        });
+        requestAnimationFrame(draw);
+    }
+    draw();
+});
+
+// Language switch
+document.getElementById('language').addEventListener('change',(e)=>{
+    const lang = e.target.value;
+    if(labels[lang]){
+        document.getElementById('mainHeading').textContent = labels[lang].heading;
+        document.getElementById('mainSubheading').textContent = labels[lang].subheading;
+        document.getElementById('labelName').textContent = labels[lang].name;
+        document.getElementById('labelRelation').textContent = labels[lang].relation;
+        document.getElementById('labelSupport').textContent = labels[lang].support;
+        document.getElementById('labelLanguage').textContent = labels[lang].language;
+    }
+});
+</script>
+</body>
+</html>
